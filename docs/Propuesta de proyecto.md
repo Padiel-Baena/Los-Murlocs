@@ -49,7 +49,7 @@ Crear una plataforma web responsive (adaptable a móviles) que actúe como escap
 
 ### Requisitos no funcionales
 
-- Diseño *responsive* (compatible con móviles, tablets y escritorio).
+- Diseño _responsive_ (compatible con móviles, tablets y escritorio).
 - Cumplimiento de la normativa de protección de datos (RGPD) para el tratamiento de datos de los clientes.
 - Alta disponibilidad y tiempos de carga rápidos.
 
@@ -59,14 +59,15 @@ Crear una plataforma web responsive (adaptable a móviles) que actúe como escap
 
 El sistema se desarrollará bajo una arquitectura cliente-servidor.
 
-- **Front-end (Interfaz de usuario):** Se desarrollará una aplicación web (usando tecnologías como HTML/CSS/JS, o frameworks como React) para asegurar accesibilidad desde cualquier dispositivo. *Nota: Si el grupo requiere una app nativa obligatoriamente, se utilizará Android Studio en Java para la versión móvil.*
+- **Front-end (Interfaz de usuario):** Se desarrollará una aplicación web (usando tecnologías como HTML/CSS/JS, o frameworks como React) para asegurar accesibilidad desde cualquier dispositivo. _Nota: Si el grupo requiere una app nativa obligatoriamente, se utilizará Android Studio en Java para la versión móvil._
 - **Back-end (Servidor):** Se implementará una API REST para gestionar la lógica de negocio.
 - **Base de datos:** Los datos (usuarios, reservas, habitaciones) se almacenarán en una base de datos relacional PostgreSQL.
 - **Infraestructura:** Todo el sistema se alojará de forma provisional en un servidor en la nube (AWS) hasta que tengamos más información.
 
 ### 5.2. Diseño de la interfaz
 
-*(Aquí debéis insertar capturas, mockups de Figma o bocetos hechos a mano de las siguientes pantallas clave):*
+![Wireframe](img/wireframe.png)
+![Mockup](img/mockup.png)
 
 - **Pantalla de Inicio (Home):** Carrusel de fotos del albergue, texto introductorio sobre Almazora y buscador de fechas.
 - **Pantalla de Habitaciones:** Listado de tipos de habitación (compartida, privada) con fotos y precios.
@@ -75,7 +76,7 @@ El sistema se desarrollará bajo una arquitectura cliente-servidor.
 
 ### 5.3. Diseño de la BB.DD.
 
-*(Aquí podéis añadir un diagrama Entidad-Relación o esquema conceptual. Las tablas principales serán):*
+_(Aquí podéis añadir un diagrama Entidad-Relación o esquema conceptual. Las tablas principales serán):_
 
 - **Usuarios:** (`ID_Usuario`, `Nombre`, `Email`, `Teléfono`, `Contraseña`, `Rol [Admin/Cliente]`).
 - **Habitaciones/Camas:** (`ID_Habitacion`, `Tipo`, `Capacidad`, `Precio_Noche`, `Estado`).
@@ -99,4 +100,4 @@ El sistema se desarrollará bajo una arquitectura cliente-servidor.
 
 ### 6.2. Distribución de tareas
 
-*(Aquí podéis pegar la captura de vuestro Trello, pero si lo queréis redactar, podéis usar algo así):*
+_(Aquí podéis pegar la captura de vuestro Trello, pero si lo queréis redactar, podéis usar algo así):_
