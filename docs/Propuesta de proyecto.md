@@ -48,15 +48,7 @@ Las reservas definitivas y el pago se gestionarán a través del Ayuntamiento. E
 - La plataforma debe permitir al usuario visualizar la información del albergue (fotografías, servicios, ubicación y normativas).
 - Debe incluir un buscador de disponibilidad por fechas y número de personas.
 - El usuario debe poder consultar las habitaciones y camas disponibles según las fechas seleccionadas.
-- El usuario podrá solicitar una prereserva sin necesidad de registrarse ni crear una cuenta.
-- Para solicitar una prereserva, el usuario deberá proporcionar los siguientes datos:
-  - Nombre.
-  - Apellidos.
-  - DNI.
-  - Correo electrónico.
-- El sistema deberá registrar la solicitud de prereserva y dejarla pendiente de revisión por parte de un administrador.
 - El usuario deberá recibir información sobre el estado de su solicitud mediante el correo electrónico proporcionado.
-- La prereserva no supondrá una reserva definitiva ni implicará el pago online del alojamiento.
 - El pago y la confirmación definitiva del alojamiento se gestionarán mediante el procedimiento establecido por el Ayuntamiento.
 
 ### Requisitos funcionales (para el administrador)
@@ -81,6 +73,15 @@ Las reservas definitivas y el pago se gestionarán a través del Ayuntamiento. E
 - Control de disponibilidad para evitar ocupaciones duplicadas.
 - Alta disponibilidad y tiempos de carga rápidos.
 - Interfaz intuitiva y accesible para facilitar el trabajo de los administradores.
+- El usuario podrá solicitar una prereserva sin necesidad de registrarse ni crear una cuenta.
+- Para solicitar una prereserva, el usuario deberá proporcionar los siguientes datos:
+  - Nombre.
+  - Apellidos.
+  - DNI.
+  - Correo electrónico.
+- El sistema deberá registrar la solicitud de prereserva y dejarla pendiente de revisión por parte de un administrador.
+- La prereserva no supondrá una reserva definitiva ni implicará el pago online del alojamiento.
+
 
 ## 5. Diseño
 
