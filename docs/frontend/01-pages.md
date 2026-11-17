@@ -8,7 +8,7 @@
 
 -Reservas (pendiente de revisar)
     -Habitaciones/camas
-    -Comedor
+    -Comedor -> reserva completa
 
 -Perfil
     -Datos
