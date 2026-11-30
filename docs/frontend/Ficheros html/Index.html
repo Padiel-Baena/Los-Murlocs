@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Albergue Santa Quiteria | Almassora</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+    >
+    <link href="css/style.css">
+
+    <style>
+        :root {
+            --azul-marino: #123458;
+            --azul: #164e88;
+            --azul-claro: #e5eff8;
+            --dorado: #ffcf68;
+            --fondo: #f5f8fb;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: #19344d;
+            font-size: 1.125rem;
+            line-height: 1.65;
+        }
+
+        main {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        h1, h2 {
+            font-family: Georgia, serif;
+            line-height: 1.15;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: var(--azul-marino);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+        }
+
+        section {
+            margin-top: 3rem;
+        }
+
+        /* Portada */
+        .portada {
+            overflow: hidden;
+            border-radius: 1rem;
+            background-color: var(--azul-marino);
+            color: white;
+        }
+
+        .portada .row {
+            min-height: 26rem;
+        }
+
+        .portada-texto {
+            padding: clamp(2rem, 5vw, 4rem);
+        }
+
+        .portada h1 {
+            margin-bottom: 1rem;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+        }
+
+        .portada h1::before {
+            content: "";
+            display: block;
+            width: 3.5rem;
+            height: 4px;
+            margin-bottom: 1.25rem;
+            background-color: var(--dorado);
+        }
+
+        /* Imagen de portada */
+        .portada .col-md-6:last-child {
+            position: relative;
+            padding: 0;
+        }
+
+        .portada-foto {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* Formulario y bloques de contenido */
+        .panel {
+            padding: clamp(1.25rem, 3vw, 2rem);
+            border: 1px solid #cbd8e4;
+            border-radius: 1rem;
+            background-color: white;
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control {
+            min-height: 48px;
+            border-color: #71879a;
+            font-size: 1rem;
+        }
+
+        .btn-dorado {
+            --bs-btn-color: var(--azul-marino);
+            --bs-btn-bg: var(--dorado);
+            --bs-btn-hover-color: var(--azul-marino);
+            --bs-btn-hover-bg: #efbb4f;
+            --bs-btn-active-color: var(--azul-marino);
+            --bs-btn-active-bg: #eab441;
+            min-height: 48px;
+            font-weight: 700;
+        }
+
+        .servicio {
+            height: 100%;
+            padding: 1.25rem;
+            border-radius: .75rem;
+            background-color: var(--azul-claro);
+            color: var(--azul-marino);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .foto-galeria {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: .75rem;
+            object-fit: cover;
+        }
+
+        a {
+            color: var(--azul);
+            text-underline-offset: .18em;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--azul);
+            outline-offset: 3px;
+        }
+
+        /* Adaptación a móviles */
+        @media (max-width: 767px) {
+            .portada .row {
+                min-height: auto;
+            }
+
+            .portada-foto {
+                position: relative;
+                height: 14rem;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <!-- Portada -->
+    <header class="portada">
+        <div class="row g-0 align-items-stretch">
+            <div class="col-md-6 portada-texto align-self-center">
+                <h1>Albergue Santa Quiteria</h1>
+                <p class="mb-0">Descansa junto al río Mijares y descubre Almassora.</p>
+            </div>
+
+            <div class="col-md-6 p-0">
+                <img
+                        class="portada-foto"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Ermita_de_Santa_Quiteria_%28Almassora%2C_Castell%C3%B3n%29.jpg?width=1200"
+                        alt="Ermita de Santa Quitèria, en Almassora"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Consulta de estancia -->
+    <section class="panel mt-3" aria-labelledby="titulo-consulta">
+        <h2 id="titulo-consulta" class="h3">Consulta tu estancia</h2>
+
+        <form action="#aviso-consulta" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-3">
+                    <label for="entrada" class="form-label">Entrada</label>
+                    <input
+                            type="date" id="entrada" name="entrada"
+                            class="form-control" required
+                    >
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <label for="salida" class="form-label">Salida</label>
+                    <input
+                            type="date" id="salida" name="salida"
+                            class="form-control" required
+                    >
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <label for="personas" class="form-label">Personas</label>
+                    <input
+                            type="number" id="personas" name="personas"
+                            class="form-control" min="1" value="2" required
+                    >
+                </div>
+
+                <div class="col-sm-6 col-lg-3">
+                    <button type="submit" class="btn btn-dorado w-100">
+                        Buscar
+                    </button>
+                </div>
+            </div>
+
+            <p id="aviso-consulta" class="small mt-3 mb-0">
+                Formulario de prueba. La consulta de disponibilidad está pendiente de conectar.
+            </p>
+        </form>
+    </section>
+
+    <!-- Presentacion -->
+    <section class="panel" aria-labelledby="titulo-albergue">
+        <div class="row g-4 align-items-center">
+            <div class="col-md-6">
+                <h2 id="titulo-albergue">Nuestro albergue</h2>
+                <p>
+                    El albergue municipal se encuentra en el paraje de Santa Quitèria,
+                    junto al río Mijares. Desde aquí puedes acercarte a la ermita
+                    y al puente medieval.
+                </p>
+                <a href="#galeria">Ver la galería del albergue</a>
+            </div>
+
+            <div class="col-md-6">
+                <img
+                        class="foto-galeria"
+                        src="img/20261020_134048.jpg"
+                        alt="Fachada del Albergue Santa Quiteria"
+                        loading="lazy"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios de ejemplo para la maqueta -->
+    <section aria-labelledby="titulo-servicios">
+        <h2 id="titulo-servicios">Servicios</h2>
+
+        <ul class="row g-3 list-unstyled">
+            <li class="col-6 col-lg-3">
+                <div class="servicio">Wifi gratuito</div>
+            </li>
+            <li class="col-6 col-lg-3">
+                <div class="servicio">Habitaciones</div>
+            </li>
+            <li class="col-6 col-lg-3">
+                <div class="servicio">Entorno natural</div>
+            </li>
+            <li class="col-6 col-lg-3">
+                <div class="servicio">Accesibilidad</div>
+            </li>
+        </ul>
+    </section>
+
+    <!-- Galeria -->
+    <section id="galeria" aria-labelledby="titulo-galeria">
+        <h2 id="titulo-galeria">Galería del albergue</h2>
+
+        <div class="row g-3">
+            <figure class="col-md-4 mb-0">
+                <img
+                        class="foto-galeria"
+                        src="img/entorno-santa-quiteria-transformacion-recurso.jpg"
+                        alt="Vista exterior del albergue"
+                        loading="lazy"
+                >
+                <figcaption class="mt-2">El albergue</figcaption>
+            </figure>
+
+            <figure class="col-md-4 mb-0">
+                <img
+                        class="foto-galeria"
+                        src="img/20261020_131325.jpg"
+                        alt="Interior de una habitación del albergue"
+                        loading="lazy"
+                >
+                <figcaption class="mt-2">Habitaciones</figcaption>
+            </figure>
+
+            <figure class="col-md-4 mb-0">
+                <img
+                        class="foto-galeria"
+                        src="img/20261020_123602.jpg"
+                        alt="Zona común del albergue"
+                        loading="lazy"
+                >
+                <figcaption class="mt-2">Zonas comunes</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- Entorno -->
+    <section class="panel mb-4" aria-labelledby="titulo-entorno">
+        <h2 id="titulo-entorno">Almazora y alrededores</h2>
+        <p>
+            Dedica un paseo a la ermita de Santa Quitèria, cruza el puente
+            medieval y descubre la ribera del Mijares.
+        </p>
+
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Ermita+de+Santa+Quiteria+Almassora">
+            Cómo llegar a la ermita
+        </a>
+
+        <p class="small mt-4 mb-0">
+            Fotografía de portada de
+            <a href="https://commons.wikimedia.org/wiki/File:Ermita_de_Santa_Quiteria_(Almassora,_Castell%C3%B3n).jpg">
+                Juan Emilio Prades Bel</a>,
+            con licencia
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+            Encuadre adaptado a la portada.
+        </p>
+    </section>
+</main>
+</body>
+</html>
