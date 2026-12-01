@@ -16,3 +16,9 @@
 
 
 -Footer con politica de privacidad y terminos y condiciones de uso
+
+
+
+header
+nav
+footer

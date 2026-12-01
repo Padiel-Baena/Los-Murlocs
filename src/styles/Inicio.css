@@ -1,0 +1,137 @@
+
+/* ESTRUCTURA GENERAL */
+
+main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+section {
+    margin-top: 3rem;
+}
+
+
+/* PORTADA */
+
+.portada {
+    overflow: hidden;
+    border-radius: 1rem;
+    background-color: var(--azul-marino);
+    color: white;
+}
+
+.portada .row {
+    min-height: 26rem;
+}
+
+.portada-texto {
+    padding: clamp(2rem, 5vw, 4rem);
+}
+
+.portada h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+}
+
+.portada h1::before {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    margin-bottom: 1.25rem;
+    background-color: var(--dorado);
+}
+
+
+/* IMAGEN DE PORTADA */
+
+.portada .col-md-6:last-child {
+    position: relative;
+    padding: 0;
+}
+
+.portada-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+
+/* PANELES Y FORMULARIOS */
+
+.panel {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid #cbd8e4;
+    border-radius: 1rem;
+    background-color: white;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control {
+    min-height: 48px;
+    border-color: #71879a;
+    font-size: 1rem;
+}
+
+
+/* BOTÓN PERSONALIZADO */
+
+.btn-dorado {
+    --bs-btn-color: var(--azul-marino);
+    --bs-btn-bg: var(--dorado);
+    --bs-btn-hover-color: var(--azul-marino);
+    --bs-btn-hover-bg: #efbb4f;
+    --bs-btn-active-color: var(--azul-marino);
+    --bs-btn-active-bg: #eab441;
+
+    min-height: 48px;
+    font-weight: 700;
+}
+
+
+/* SERVICIOS */
+
+.servicio {
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: .75rem;
+    background-color: var(--azul-claro);
+    color: var(--azul-marino);
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* GALERÍA */
+
+.foto-galeria {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: .75rem;
+    object-fit: cover;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .portada .row {
+        min-height: auto;
+    }
+
+    .portada-foto {
+        position: relative;
+        height: 14rem;
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,58 @@
+
+:root {
+    /* COLORES PRINCIPALES */
+    --azul-marino: #123458;
+    --azul: #164E88;
+    --azul-claro: #E5EFF8;
+
+    /* ACENTOS */
+    --dorado: #FFCF68;
+    --dorado-hover: #EFB94F;
+
+    /* NEUTROS */
+    --blanco: #FFFFFF;
+    --gris: #D1D5DB;
+    --gris-oscuro: #64748B;
+    --fondo: #F5F8FB;
+
+    /* TEXTO */
+    --texto: #19344D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+
+h1, h2 {
+    font-family: Georgia, serif;
+    line-height: 1.15;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    color: var(--azul-marino);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+a {
+    color: var(--azul);
+    text-underline-offset: .18em;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--azul-marino);
+}
+
+:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 3px;
+}
