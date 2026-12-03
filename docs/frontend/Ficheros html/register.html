@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse</title>
+    <link rel="stylesheet" href="login.css" type="text/css">
+</head>
+
+<body>
+    <main class="login-card">
+
+        <div class="login-header">
+            <h2>BIENVENIDO</h2>
+            <p>Introduce tus credenciales para crear una cuenta</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+            <!-- Nombre -->
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name"
+                    required autocomplete="given-name"
+                    placeholder="Introduce tu nombre...">
+            </div>
+
+            <!-- DNI -->
+            <div class="form-group">
+                <label for="dni">DNI:</label>
+                <div class="input-wrap">
+                    <input type="text" id="dni" name="dni"
+                        required maxlength="9"
+                        placeholder="Introduce DNI...">
+                </div>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="form-group">
+                <label for="telefono">Nº de teléfono:</label>
+                <input type="tel" id="telefono" name="telefono"
+                    placeholder="Introduce tu teléfono..."
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    maxlength="9"
+                    pattern="[0-9]{9}"
+                    required>
+            </div>
+
+            <!-- Correo electrónico -->
+            <div class="form-email">
+
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email"
+                        required autocomplete="email"
+                        placeholder="Introduce correo electrónico...">
+                </div>
+
+                <div class="form-group">
+                    <label for="email-confirm">Confirma correo electrónico:</label>
+                    <input type="email" id="email-confirm"
+                        name="email-confirm" required
+                        placeholder="Confirma correo electrónico...">
+                </div>
+
+            </div>
+
+            <!-- Contraseñas -->
+            <div class="form-passwd">
+
+                <div class="form-group">
+                    <label for="passwd">Contraseña:</label>
+
+                    <div class="input-wrap">
+                        <input type="password" id="passwd"
+                            name="passwd" required minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Introduce contraseña...">
+
+                        <button type="button" class="toggle-password"
+                            id="togglePassword">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwd-confirm">Confirma contraseña:</label>
+
+                    <div class="input-wrap">
+                        <input type="password" id="passwd-confirm"
+                            name="passwd-confirm" required minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Confirma contraseña...">
+
+                        <button type="button" class="toggle-password"
+                            id="togglePassword2">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Opciones -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember" id="remember">
+                    Recordarme
+                </label>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Crear cuenta
+            </button>
+
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+
+        </form>
+
+        <p class="no-cuenta">
+            ¿Ya tienes cuenta?
+            <a href="login.html">Inicia sesión</a>
+        </p>
+
+    </main>
+
+    <script>
+
+        const form = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('passwd');
+        const passwordInputConfirm = document.getElementById('passwd-confirm');
+        const toggleBtn = document.getElementById('togglePassword');
+        const toggleBtn2 = document.getElementById('togglePassword2');
+        const feedback = document.getElementById('feedback');
+        const telefono = document.getElementById('telefono');
+        const dniInput = document.getElementById('dni');
+
+        // Mostrar y ocultar primera contraseña
+        toggleBtn.addEventListener('click', () => {
+
+            const isPassword = passwordInput.type === 'password';
+
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.textContent = isPassword ? 'Ocultar' : 'Mostrar';
+
+        });
+
+        // Mostrar y ocultar segunda contraseña
+        toggleBtn2.addEventListener('click', () => {
+
+            const isPassword = passwordInputConfirm.type === 'password';
+
+            passwordInputConfirm.type = isPassword ? 'text' : 'password';
+            toggleBtn2.textContent = isPassword ? 'Ocultar' : 'Mostrar';
+
+        });
+
+        // Permitir únicamente números en el teléfono
+        telefono.addEventListener('input', () => {
+
+            telefono.value = telefono.value
+                .replace(/[^0-9]/g, '')
+                .slice(0, 9);
+
+        });
+
+        // Convertir automáticamente el DNI a mayúsculas
+        dniInput.addEventListener('input', () => {
+
+            dniInput.value = dniInput.value
+                .toUpperCase()
+                .replace(/[^0-9A-Z]/g, '')
+                .slice(0, 9);
+
+        });
+
+        // Validar DNI
+        function validarDNI(dni) {
+
+            const letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+            const limpio = dni.trim().toUpperCase();
+
+            if (!/^\d{8}[A-Z]$/.test(limpio)) {
+                return false;
+            }
+
+            const numero = parseInt(limpio.slice(0, 8), 10);
+            const letra = limpio.slice(8);
+
+            return letras[numero % 23] === letra;
+
+        }
+
+        // Validar teléfono
+        function validarTel(tel) {
+
+            return /^[0-9]{9}$/.test(tel);
+
+        }
+
+        // Validar correo electrónico
+        function validarEmail(email) {
+
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        }
+
+        // Validar formulario
+        form.addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+
+            const name = document.getElementById('name').value.trim();
+            const dni = dniInput.value.trim().toUpperCase();
+            const tel = telefono.value.trim();
+            const email = document.getElementById('email').value.trim();
+            const emailConfirm = document.getElementById('email-confirm').value.trim();
+            const password = passwordInput.value;
+            const passwordConfirm = passwordInputConfirm.value;
+
+            // Comprobar campos vacíos
+            if (!name || !dni || !tel || !email || !emailConfirm
+                || !password || !passwordConfirm) {
+
+                feedback.textContent = 'Por favor, completa todos los campos.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar DNI
+            if (!validarDNI(dni)) {
+
+                feedback.textContent = 'Por favor, escribe un DNI válido.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar teléfono
+            if (!validarTel(tel)) {
+
+                feedback.textContent = 'Introduce un teléfono válido de 9 dígitos.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar correo electrónico
+            if (!validarEmail(email)) {
+
+                feedback.textContent = 'Introduce un correo electrónico válido.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar que los correos coinciden
+            if (email !== emailConfirm) {
+
+                feedback.textContent = 'Los correos electrónicos no coinciden.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar longitud de contraseña
+            if (password.length < 8) {
+
+                feedback.textContent = 'La contraseña debe tener al menos 8 caracteres.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Comprobar que las contraseñas coinciden
+            if (password !== passwordConfirm) {
+
+                feedback.textContent = 'Las contraseñas no coinciden.';
+                feedback.className = 'feedback error';
+                return;
+
+            }
+
+            // Todos los datos son correctos
+            feedback.textContent = '¡Todos los datos son correctos!';
+            feedback.className = 'feedback success';
+
+        });
+
+    </script>
+
+</body>
+
+</html>

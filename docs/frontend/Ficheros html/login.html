@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="login.css" type="text/css">
+</head>
+
+<body>
+    <main class="login-card">
+        <div class="login-header">
+            <h2>BIENVENIDO</h2>
+            <p>Introduce tus credenciales para iniciar sesion</p>
+        </div>
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Correo Electrónico o DNI:</label>
+                <input type="text" id="email" required placeholder="Introduce correo / DNI..."
+                    autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="passwd">Contraseña:</label>
+                <div class="input-wrap">
+                    <input type="password" id="passwd" name="passwd" required placeholder="Introduce contraseña...">
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        Mostrar
+                    </button>
+                </div>
+            </div>
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember" id="remember">Recordarme
+                </label>
+                <a href="#" class="forgot-passwd">¿No recuerdas tu contraseña?</a>
+            </div>
+            <button type="submit" class="btn-submit">Iniciar Sesión</button>
+            <p id="feedback" class="feedback"></p>
+        </form>
+
+        <p class="no-cuenta">¿No tienes cuenta? <a href="register.html">Registrate</a></p>
+    </main>
+    <script>
+        const form = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('passwd');
+        const toggleBtn = document.getElementById('togglePassword');
+        const feedback = document.getElementById('feedback');
+
+        // Mostrar / ocultar contraseña
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleBtn.textContent = isPassword ? 'Ocultar' : 'Mostrar';
+        });
+
+        //Validación básica en el cliente
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                feedback.textContent = 'Por favor, completa todos los campos.';
+                feedback.className = 'feedback error';
+                return;
+            }
+
+            //puede funcionar
+            if (email === 'd' && password === 'g') {
+                feedback.textContent = '¡Inicio de sesión correcto! Redirigiendo...';
+                feedback.className = 'feedback success';
+            } else {
+                feedback.textContent = 'Correo o contraseña incorrectos.';
+                feedback.className = 'feedback error';
+            }
+        });
+    </script>
+</body>
+
+</html>
