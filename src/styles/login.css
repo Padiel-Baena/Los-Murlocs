@@ -1,0 +1,190 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+}
+
+/* Contenedor principal */
+.login-card {
+    background: var(--blanco);
+    width: 100%;
+    max-width: 550px;
+    padding: 2.25rem 2rem;
+    border: 1px solid var(--gris);
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+/* Cabecera */
+.login-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.login-header h2 {
+    font-size: 1.5rem;
+    color: var(--azul-marino);
+    margin-bottom: 0.4rem;
+}
+
+.login-header p {
+    font-size: 0.9rem;
+    color: var(--gris-oscuro);
+}
+
+/* Campos */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 0.4rem;
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--gris);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--texto);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(22, 78, 136, 0.15);
+}
+
+/* Mostrar / ocultar contraseña */
+.toggle-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
+    height: 100%;
+    background: transparent;
+    border: none;
+    color: var(--azul);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.toggle-password:hover {
+    color: var(--azul-marino);
+}
+
+/* Opciones del formulario */
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.forgot-passwd {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-passwd:hover {
+    text-decoration: underline;
+}
+
+/* Botón de inicio de sesión */
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--azul-marino);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--azul);
+}
+
+/* Mensajes */
+.feedback {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    text-align: center;
+    min-height: 1.25rem;
+}
+
+.feedback.error {
+    color: #dc2626;
+}
+
+.feedback.success {
+    color: #16a34a;
+}
+
+/* Registro */
+.no-cuenta {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--gris-oscuro);
+}
+
+.no-cuenta a {
+    color: var(--azul);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.no-cuenta a:hover {
+    color: var(--azul-marino);
+    text-decoration: underline;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .form-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
